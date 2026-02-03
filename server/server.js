@@ -9,7 +9,7 @@ import authrouter from "./routes/authroutes.js";
 
 const app = express()
 const port = '3000'
-connectDB;
+
 
 app.use(express.json())
 app.use(cookieParser())
@@ -19,16 +19,13 @@ app.use(cors({
 
 app.use('/auth', authrouter)
 
-app.listen(port, ()=>{
-    console.log(`Server is running on ${port}`)
-})
 
-// connectDB().then(() => {
-//     console.log("Database connected successfully");
-//     app.listen(port, () => {
-//         console.log(`Server is running on port ${port}`);
-//     });
+connectDB().then(() => {
+    console.log("Database connected successfully");
+    app.listen(port, () => {
+        console.log(`Server is running on port ${port}`);
+    });
 
-// }).catch((err) => {
-//     console.log("Database connection failed", err);
-// });
+}).catch((err) => {
+    console.log("Database connection failed", err);
+});

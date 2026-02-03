@@ -3,12 +3,15 @@ import jsonwebtoken from 'jsonwebtoken'
 import usermodel from '../Models/userModel.js';
 import 'dotenv/config.js'
 
+const JWT = jsonwebtoken
+
+
 export const register = async (req, res) => {
 
    const { name, email, password } = req.body
 
    if (!name || !email || !password) {
-      return res.json({ message: "invalid credentials" })
+      return res.json({ message: "please fillout form" })
    }
 
    try {
@@ -22,11 +25,8 @@ export const register = async (req, res) => {
       const user = new usermodel({ name, email, password: hashedpassword })
       await user.save();
 
-      const token = JWT.sign({ id: user._id }, process.env.JWT_SECRET, { expiresIn: '7d' })
+      res.json({status:200, message:'user logged in successfully'})
 
-      res.cookie('token', token , {
-         maxage:7 * 24 * 60 * 60 * 1000
-      });
 
    } catch (error) {
       return res.json({ message: error.message })
@@ -68,7 +68,7 @@ export const login = async (req,res)=>{
 
 }
 
-export const logout = ()=>{
+export const logout = async (req, res)=>{
 try {
    res.clearCookie('token')
    return res.json({success:true, message:'User logout successfully'})
