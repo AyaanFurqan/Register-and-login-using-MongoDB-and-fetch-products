@@ -6,6 +6,9 @@ import "dotenv/config"
 import jsonwebtoken from "jsonwebtoken";
 import connectDB from "./config/config.js";
 import authrouter from "./routes/authroutes.js";
+import userroutes from "./routes/userroutes.js"
+import authmiddleware from "./middleware/auth.js";
+import userrouter from "./routes/userroutes.js";
 
 const app = express()
 const port = '3000'
@@ -19,6 +22,7 @@ app.use(cors({
 }))
 
 app.use('/auth', authrouter)
+app.use('/api',authmiddleware,userrouter)
 
 
 connectDB().then(() => {
